@@ -7,12 +7,14 @@ import CheckoutView from './components/views/CheckoutView';
 import OrderTrackingView from './components/views/OrderTrackingView';
 import DashboardView from './components/views/DashboardView';
 import OrderLookupView from './components/views/OrderLookupView';
+import { orders as initialOrders } from './data/orders';
 
 function App() {
   const [currentView, setCurrentView] = useState('home'); // home, cart, checkout, tracking, dashboard, lookup
   const [cart, setCart] = useState([]);
   const [activeOrder, setActiveOrder] = useState(null);
   const [checkoutState, setCheckoutState] = useState({ total: 0, deliveryMethod: 'delivery' });
+  const [allOrders, setAllOrders] = useState(initialOrders);
 
   const addToCart = (product) => {
     setCart(prev => {
@@ -46,9 +48,16 @@ function App() {
       items: cart.map(item => `${item.name} (x${item.quantity})`)
     };
     
+    setAllOrders(prev => [newOrder, ...prev]);
     setActiveOrder(newOrder);
     setCart([]);
     setCurrentView('tracking');
+  };
+
+  const updateOrderStatus = (orderId, newStatus) => {
+    setAllOrders(prev => prev.map(order => 
+      order.id === orderId ? { ...order, status: newStatus } : order
+    ));
   };
 
   const cartItemCount = cart.reduce((acc, item) => acc + item.quantity, 0);
@@ -145,7 +154,11 @@ function App() {
           )}
 
           {currentView === 'dashboard' && (
-            <DashboardView key="dashboard" />
+            <DashboardView 
+              key="dashboard" 
+              orders={allOrders}
+              onUpdateStatus={updateOrderStatus}
+            />
           )}
         </AnimatePresence>
       </main>

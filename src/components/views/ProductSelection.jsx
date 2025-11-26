@@ -17,7 +17,7 @@ const ProductSelection = ({ addToCart }) => {
   }, []);
 
   return (
-    <AnimatedView className="flex flex-col h-[calc(100vh-5rem)]">
+    <AnimatedView className="flex flex-col h-[calc(100vh-5rem)] overflow-hidden">
       <div className="pt-4 pb-2 z-20 text-center w-full px-4 shrink-0">
         <h2 className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-yellow-400 drop-shadow-sm">
           What are you craving?
@@ -38,14 +38,14 @@ const ProductSelection = ({ addToCart }) => {
               initial={false}
               animate={{
                 scale: isActive ? 1 : 0.85,
-                x: offset * (windowWidth < 768 ? 340 : 450),
+                x: offset * (windowWidth < 768 ? windowWidth * 0.65 : 450),
                 y: 0,
-                opacity: isActive ? 1 : 0.4,
+                opacity: isActive ? 1 : 0.6,
                 zIndex: isActive ? 10 : 0,
                 rotateY: offset * -5
               }}
               transition={{ type: "spring", stiffness: 200, damping: 25 }}
-              className="absolute top-0 h-full w-[85vw] max-w-[400px] cursor-pointer"
+              className="absolute top-0 h-full w-[75vw] md:w-[85vw] max-w-[400px] cursor-pointer"
               onClick={() => setActiveIndex(index)}
               style={{ touchAction: "pan-y" }}
             >
